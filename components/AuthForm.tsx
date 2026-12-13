@@ -1,1 +1,36 @@
-"use client";import Link from "next/link";import {useActionState} from "react";import {logIn,signUp,type AuthState} from "@/app/auth/actions";import {ArrowRight,PartyPopper} from "lucide-react";export default function AuthForm({mode}:{mode:"login"|"signup"}){const signup=mode==="signup";const [state,action,pending]=useActionState(signup?signUp:logIn,{} as AuthState);return <main className="auth-wrap"><aside className="auth-art"><Link href="/" className="brand"><span className="brand-mark"><PartyPopper size={18}/></span>owambe<span style={{color:"var(--gold)"}}>polls</span></Link><div className="auth-copy"><span className="eyebrow" style={{color:"var(--gold)"}}>THE CROWD IS THE MAIN EVENT</span><h1>{signup?"Bring your people into the moment.":"The next big decision starts here."}</h1><p>Create live polls for the room, share one scan-friendly link and let every guest have a say.</p></div><small style={{color:"#b7a9bd"}}>A little more participation. A lot more celebration.</small></aside><section className="auth-side"><div className="auth-card"><span className="eyebrow"><i className="dot"/>{signup?"YOUR HOST ACCOUNT":"WELCOME BACK"}</span><h2>{signup?"Create your account":"Good to have you back."}</h2><p className="muted" style={{fontSize:13,lineHeight:1.6,marginBottom:27}}>{signup?"Set up your host account and get the party moving.":"Log in to pick up where the good times left off."}</p><form action={action}><div className="field"><label htmlFor="email">Email address</label><input id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required/></div><div className="field"><label htmlFor="password">Password</label><input id="password" name="password" type="password" minLength={signup?8:1} autoComplete={signup?"new-password":"current-password"} placeholder="At least 8 characters" required/></div>{state.error&&<p className="error" role="alert">{state.error}</p>}{state.message&&<p className="success" role="status">{state.message}</p>}<button className="btn primary" type="submit" disabled={pending} style={{width:"100%",marginTop:8}}>{pending?"One moment...":signup?"Create account":"Log in"} <ArrowRight size={15}/></button></form><p className="muted" style={{fontSize:12,marginTop:22}}>{signup?"Already hosting?":"New around here?"} <Link href={signup?"/login":"/signup"} style={{color:"var(--orange)",fontWeight:900}}>{signup?"Log in":"Create an account"}</Link></p><Link href="/" style={{fontSize:11,color:"#938895"}}>← Back to home</Link></div></section></main>}
+"use client";
+
+import Link from "next/link";
+import { useActionState } from "react";
+import { logIn, signUp, type AuthState } from "@/app/auth/actions";
+import { ArrowRight, PartyPopper, ShieldCheck, Zap } from "lucide-react";
+
+export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
+  const signup = mode === "signup";
+  const [state, action, pending] = useActionState(signup ? signUp : logIn, {} as AuthState);
+
+  return (
+    <main className="auth-single">
+      <Link href="/" className="brand auth-brand">
+        <span className="brand-mark"><PartyPopper size={18}/></span>
+        Owambe<span style={{color:"var(--gold)"}}> Polls</span>
+      </Link>
+      <section className="auth-card auth-card-single">
+        <span className="eyebrow"><i className="dot"/>{signup ? "YOUR HOST ACCOUNT" : "WELCOME BACK"}</span>
+        <h1>{signup ? "Make the moment happen." : "Good to have you back."}</h1>
+        <p className="muted auth-intro">{signup ? "Create your host account and bring everybody into the moment." : "Sign in to manage your polls and keep the room in sync."}</p>
+        <form action={action}>
+          <div className="field"><label htmlFor="email">Email address</label><input id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required/></div>
+          <div className="field"><label htmlFor="password">Password</label><input id="password" name="password" type="password" minLength={signup ? 8 : 1} autoComplete={signup ? "new-password" : "current-password"} placeholder={signup ? "At least 8 characters" : "Your password"} required/></div>
+          {state.error && <p className="error" role="alert">{state.error}</p>}
+          {state.message && <p className="success" role="status">{state.message}</p>}
+          <button className="btn primary" type="submit" disabled={pending} style={{width:"100%",marginTop:8}}>{pending ? "One moment..." : signup ? "Create account" : "Log in"} <ArrowRight size={15}/></button>
+        </form>
+        <div className="auth-benefits"><span><ShieldCheck size={15}/> Guest-friendly polls</span><span><Zap size={15}/> Live results</span></div>
+        <p className="muted auth-switch">{signup ? "Already hosting?" : "New around here?"} <Link href={signup ? "/login" : "/signup"}>{signup ? "Log in" : "Create an account"}</Link></p>
+        <Link href="/" className="auth-back">← Back to home</Link>
+      </section>
+      <p className="auth-footnote">Made for the moments that bring everybody together.</p>
+    </main>
+  );
+}
