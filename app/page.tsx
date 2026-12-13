@@ -31,7 +31,7 @@ export default function HomePage() {
               </div>
               <div className="hero-note"><Check size={14} style={{display:"inline",color:"var(--green)"}}/> <b style={{color:"var(--green)"}}>No guest sign-ups.</b> Just scan, vote and vibe.</div>
             </Reveal>
-            <Reveal className="hero-visual-wrap" delay={180}>
+            <div className="hero-visual-wrap">
             <div className="hero-visual" aria-label="A live poll preview">
               <div className="orbit"/>
               <div className="orbit orbit-inner"/>
@@ -53,7 +53,7 @@ export default function HomePage() {
                 <div className="demo-foot"><span>128 people have voted</span><span>Updated just now</span></div>
               </div>
             </div>
-            </Reveal>
+            </div>
           </div>
           <Reveal className="trust-strip" delay={260}>
             <span><Users size={16}/> Built for the whole room</span>
