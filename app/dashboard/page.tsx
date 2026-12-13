@@ -91,9 +91,10 @@ async function DashboardContent({ searchParams }: { searchParams: Promise<{ crea
             </div>
           )}
           <p className="help" style={{marginTop:15}}>Guests can vote without creating an account.</p>
-        </section>
+        </section></Reveal>
       </div>
     </main>
+    </>
   );
 }
 
