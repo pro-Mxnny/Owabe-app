@@ -257,3 +257,22 @@ body>*{position:relative;z-index:1}
 [data-theme="dark"] .presentation{background:radial-gradient(ellipse at 8% 15%,#35ded52a,transparent 35%),radial-gradient(ellipse at 90% 78%,#9568f42c,transparent 38%),#080e20}
 @media(max-width:640px){.theme-control{right:14px;bottom:14px;padding:10px 12px}.auth-single{padding-top:34px}.auth-brand{margin-bottom:22px}.auth-benefits{gap:12px}}
 @media(prefers-reduced-motion:reduce){.auth-single:before,.auth-single:after,.auth-card-single{animation:none!important}.theme-control{transition:none}}
+
+
+/* Dark-mode secondary action contrast: e.g. "See how it works" beside "Start a poll" */
+[data-theme="dark"] .btn.light,
+[data-theme="dark"] a.btn.light,
+[data-theme="dark"] button.btn.light{
+  background:#1b2a49 !important;
+  color:#f4f7ff !important;
+  border:1px solid #53688f !important;
+  box-shadow:0 8px 22px #0005;
+}
+[data-theme="dark"] .btn.light:hover,
+[data-theme="dark"] a.btn.light:hover,
+[data-theme="dark"] button.btn.light:hover{
+  background:#263a61 !important;
+  color:#ffffff !important;
+  border-color:#7d9bc9 !important;
+}
+[data-theme="dark"] .btn.light svg{color:currentColor}
