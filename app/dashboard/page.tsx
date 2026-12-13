@@ -6,6 +6,9 @@ import { createClient } from "@/lib/supabase/server";
 import { logOut } from "@/app/actions";
 import PollForm from "@/components/PollForm";
 import PollCard from "@/components/PollCard";
+import Reveal from "@/components/Reveal";
+import ScrollEffects from "@/components/ScrollEffects";
+import { ArrowUpRight, CircleDot, ListChecks, Radio } from "lucide-react";
 
 export const metadata: Metadata = { title: "Your dashboard" };
 export const dynamic = "force-dynamic";
@@ -40,34 +43,42 @@ async function DashboardContent({ searchParams }: { searchParams: Promise<{ crea
     totals.set(row.poll_id, (totals.get(row.poll_id) || 0) + Number(row.votes || 0));
   }
 
+  const totalVotes = Array.from(totals.values()).reduce((sum, count) => sum + count, 0);
+  const openPolls = (polls || []).filter((poll) => poll.is_open).length;
+
   return (
+    <>
+    <ScrollEffects />
     <main className="shell dashboard">
-      <div className="dash-top">
+      <Reveal className="dash-top">
         <div>
           <span className="eyebrow"><i className="dot"/> YOUR EVENT CONTROL ROOM</span>
           <h1>Let's get the room talking.</h1>
           <p className="muted" style={{fontSize:13}}>Logged in as {user.email}</p>
         </div>
         <div style={{display:"flex",gap:8}}>
-          <Link href="/" className="btn light">View home</Link>
+          <Link href="/" className="btn light">View home <ArrowUpRight size={14}/></Link>
           <form action={logOut}><button className="btn dark" type="submit">Log out</button></form>
         </div>
-      </div>
+      </Reveal>
 
       {params.created && <p className="success">Poll created. Share the link or put it on the big screen.</p>}
       {params.error === "not-yours" && <p className="error">That poll doesn't exist, or it isn't yours.</p>}
 
+      <div className="dash-stats">
+        <Reveal><div className="stat-card"><span className="stat-icon"><ListChecks size={18}/></span><span className="stat-label">TOTAL POLLS</span><strong>{polls?.length || 0}</strong><small>Your questions, all in one place</small></div></Reveal>
+        <Reveal delay={90}><div className="stat-card"><span className="stat-icon"><Radio size={18}/></span><span className="stat-label">LIVE POLLS</span><strong>{openPolls}</strong><small>Ready for the room to vote</small></div></Reveal>
+        <Reveal delay={180}><div className="stat-card"><span className="stat-icon"><CircleDot size={18}/></span><span className="stat-label">VOTES RECEIVED</span><strong>{totalVotes}</strong><small>Every voice counts</small></div></Reveal>
+      </div>
       <div className="dash-grid">
-        <PollForm/>
-        <section>
-          <span className="eyebrow">YOUR LINE-UP</span>
-          <h2 style={{fontSize:24,letterSpacing:"-.05em",margin:"8px 0 16px"}}>
-            Your polls <span style={{color:"var(--orange)"}}>({polls?.length || 0})</span>
-          </h2>
+        <Reveal className="dash-form-wrap"><PollForm/></Reveal>
+        <Reveal className="dash-polls-wrap" delay={120}><section className="dash-polls">
+          <div className="section-kicker"><span className="eyebrow">YOUR LINE-UP</span><span className="live-count"><i/> {openPolls} LIVE</span></div>
+          <h2 className="polls-heading">Your polls <span>({polls?.length || 0})</span></h2>
           {polls?.length ? (
             <div className="poll-list">
-              {polls.map((poll) => (
-                <PollCard key={poll.id} poll={poll as never} totalVotes={totals.get(poll.id) || 0}/>
+              {polls.map((poll, index) => (
+                <Reveal key={poll.id} delay={Math.min(index * 65, 260)}><PollCard poll={poll as never} totalVotes={totals.get(poll.id) || 0}/></Reveal>
               ))}
             </div>
           ) : (
@@ -80,9 +91,10 @@ async function DashboardContent({ searchParams }: { searchParams: Promise<{ crea
             </div>
           )}
           <p className="help" style={{marginTop:15}}>Guests can vote without creating an account.</p>
-        </section>
+        </section></Reveal>
       </div>
     </main>
+    </>
   );
 }
 
