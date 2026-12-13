@@ -276,3 +276,54 @@ body>*{position:relative;z-index:1}
   border-color:#7d9bc9 !important;
 }
 [data-theme="dark"] .btn.light svg{color:currentColor}
+
+
+/* Real Owambe photography inside the floating hero moment card */
+.party-moment-card{
+  width:210px;
+  height:158px;
+  padding:0;
+  overflow:hidden;
+  border:1px solid #ffffffd9;
+  border-radius:19px;
+  background:#101a3d;
+  box-shadow:0 22px 55px #101a3d38;
+  transform:rotate(3deg);
+}
+.party-moment-card img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 38%;
+  transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s;
+}
+.party-moment-card:hover img{transform:scale(1.08);filter:saturate(1.12)}
+.party-moment-caption{
+  position:absolute;
+  left:0;right:0;bottom:0;
+  display:flex;align-items:center;gap:7px;
+  padding:24px 12px 19px;
+  color:#fff;
+  font-size:12px;font-weight:900;
+  background:linear-gradient(180deg,transparent,#08142beF 78%);
+}
+.party-moment-caption svg{color:#8dece6;flex:none}
+.party-photo-credit{
+  position:absolute;right:9px;bottom:5px;
+  color:#e3eaffd9;font-size:7px;font-weight:700;
+  letter-spacing:.02em;
+}
+[data-theme="dark"] .party-moment-card{
+  border-color:#8296bd;
+  box-shadow:0 24px 60px #0009;
+}
+@media(max-width:900px){
+  .party-moment-card{right:0;bottom:24px;width:190px;height:142px}
+}
+@media(max-width:640px){
+  .float-c.party-moment-card{display:block;right:2px;bottom:0;top:auto;width:142px;height:108px}
+  .party-moment-caption{font-size:10px;padding:18px 8px 15px}
+  .party-photo-credit{font-size:6px;right:6px}
+}
+@media(prefers-reduced-motion:reduce){.party-moment-card img{transition:none}}
