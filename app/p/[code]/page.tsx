@@ -19,7 +19,15 @@ export default async function PublicPoll({ params }: { params: Promise<{ code: s
   await connection();
 
   const { code } = await params;
-  const supabase = await createClient();
+  const cookieStore = await cookies();
+  const voterId = cookieStore.get("voter_id")?.value;
+  const validVoterId = Boolean(
+    voterId && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(voterId),
+  );
+
+  // The server attaches the HttpOnly cookie's value as a request header.
+  // RLS uses that header to allow this request to read only its own vote row.
+  const supabase = await createClient(validVoterId ? { "x-voter-id": voterId! } : {});
   const { data: poll, error } = await supabase
     .from("polls")
     .select("id,code,question,is_open,options(id,label,position,media_url,thumbnail_url)")
@@ -37,15 +45,9 @@ export default async function PublicPoll({ params }: { params: Promise<{ code: s
 
   if (resultsError) throw new Error("Poll results could not be loaded.");
 
-  const cookieStore = await cookies();
-  const voterId = cookieStore.get("voter_id")?.value;
   let alreadyVoted = false;
-
-  if (voterId && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(voterId)) {
-    const { data } = await supabase.rpc("has_voted", {
-      p_poll_id: poll.id,
-      p_voter_id: voterId,
-    });
+  if (validVoterId) {
+    const { data } = await supabase.rpc("has_voted", { p_poll_id: poll.id });
     alreadyVoted = data === true;
   }
 
