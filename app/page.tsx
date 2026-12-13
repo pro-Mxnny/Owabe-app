@@ -66,9 +66,9 @@ export default function HomePage() {
             <Reveal><span className="eyebrow"><i className="dot"/> THREE STEPS. ALL THE ENERGY.</span>
             <h2 className="section-title">From “what should we do?” to “the crowd has spoken.”</h2></Reveal>
             <div className="steps-grid">
-              <article className="step"><span className="step-num">01 / CREATE</span><h3>Set the question</h3><p>Pick a question, add your options and make it yours. Your poll is ready in seconds.</p></article>
-              <article className="step"><span className="step-num">02 / SHARE</span><h3>Put it out there</h3><p>Share a link or throw the QR code on a projector. No accounts, no long forms, no wahala.</p></article>
-              <article className="step"><span className="step-num">03 / WATCH</span><h3>Let the room decide</h3><p>See votes land in real time. The results move as the room makes its choice.</p></article>
+              <Reveal><article className="step"><span className="step-num">01 / CREATE</span><h3>Set the question</h3><p>Pick a question, add your options and make it yours. Your poll is ready in seconds.</p></article></Reveal>
+              <Reveal delay={100}><article className="step"><span className="step-num">02 / SHARE</span><h3>Put it out there</h3><p>Share a link or throw the QR code on a projector. No accounts, no long forms, no wahala.</p></article></Reveal>
+              <Reveal delay={200}><article className="step"><span className="step-num">03 / WATCH</span><h3>Let the room decide</h3><p>See votes land in real time. The results move as the room makes its choice.</p></article></Reveal>
             </div>
           </div>
         </section>
