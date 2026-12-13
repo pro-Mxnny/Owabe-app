@@ -145,7 +145,11 @@ revoke all on function public.create_poll_with_options(text,jsonb) from public,a
 grant execute on function public.create_poll_with_options(text,jsonb) to authenticated;
 
 grant usage on schema public to anon,authenticated;
-grant select on public.polls,public.options to anon,authenticated;
+-- Restrict public SELECT to fields needed to render polls; owner_id stays host-only.
+revoke select on public.polls from anon,authenticated;
+grant select(id,code,question,is_open,created_at) on public.polls to anon;
+grant select(id,owner_id,code,question,is_open,created_at) on public.polls to authenticated;
+grant select on public.options to anon,authenticated;
 grant insert,update,delete on public.polls to authenticated;
 grant insert,update,delete on public.options to authenticated;
 grant insert on public.votes to anon,authenticated;
