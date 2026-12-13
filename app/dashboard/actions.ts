@@ -68,5 +68,6 @@ export async function setPollOpen(pollId: string, isOpen: boolean, _formData?: F
 
   if (error || !data?.length) redirect("/dashboard?error=not-yours");
   revalidatePath("/dashboard");
-  revalidatePath(`/p`, "page");
+  revalidatePath("/p/[code]", "page");
+  revalidatePath("/p/[code]/present", "page");
 }
