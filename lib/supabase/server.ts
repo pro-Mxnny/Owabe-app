@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 
-export async function createClient() {
+export async function createClient(globalHeaders: Record<string, string> = {}) {
   const store = await cookies();
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -11,6 +11,7 @@ export async function createClient() {
   }
 
   return createServerClient(url, key, {
+    global: { headers: globalHeaders },
     cookies: {
       getAll() {
         return store.getAll();
