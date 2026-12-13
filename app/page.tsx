@@ -37,7 +37,15 @@ export default function HomePage() {
               <div className="orbit orbit-inner"/>
               <div className="float float-a"><QrCode size={15} style={{display:"inline",color:"var(--orange)"}}/> One scan. Everyone's in.</div>
               <div className="float float-b"><Radio size={15} style={{display:"inline",color:"var(--orange)"}}/> Votes are rolling in</div>
-              <div className="float float-c"><Sparkles size={14}/> Made for the moment</div>
+              <div className="float float-c party-moment-card">
+                  <img
+                    src="https://upload.wikimedia.org/wikipedia/commons/7/75/Ladies_in_a_wedding_party_in_Lagos_-Nigeria.jpg"
+                    alt="Guests dressed for a Nigerian wedding celebration in Lagos"
+                    loading="lazy"
+                  />
+                  <span className="party-moment-caption"><Sparkles size={14}/> Made for the moment</span>
+                  <span className="party-photo-credit">Photo: Fachab · CC BY-SA 4.0</span>
+                </div>
               <div className="poll-demo">
                 <div className="demo-top">TONIGHT'S BIG QUESTION <span className="live"><i/> LIVE NOW</span></div>
                 <div className="demo-q">Which sound should take over the dance floor?</div>
